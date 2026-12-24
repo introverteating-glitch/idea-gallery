@@ -595,6 +595,7 @@ window.addEventListener('message', ev => {
   for (const f of document.querySelectorAll('.frame iframe')) {
     if (f.contentWindow === ev.source) {
       f.style.height = Math.min(Math.round(h), 4000) + 'px';
+      f.parentElement?.querySelector('.placeholder')?.remove();
       break;
     }
   }
