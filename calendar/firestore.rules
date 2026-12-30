@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth.token.email.lower(); }
+    function ok() { return request.auth != null && request.auth.token.email_verified == true; }
+    function members(s) { return get(/databases/$(db)/documents/spaces/$(s)).data.emails; }
+    function valid(d) { return d.emails is list && d.emails.size() >= 1 && d.emails.size() <= 2 && me() in d.emails; }
+
+    // Only the one or two Google accounts named in a calendar can open or change it.
+    match /spaces/{s} {
+      allow read: if ok() && me() in resource.data.emails;
+      allow create: if ok() && valid(request.resource.data);
+      allow update: if ok() && me() in resource.data.emails && valid(request.resource.data);
+      match /events/{e} { allow read, write: if ok() && me() in members(s); }
+      match /months/{m} { allow read, write: if ok() && me() in members(s); }
+    }
+  }
+}
