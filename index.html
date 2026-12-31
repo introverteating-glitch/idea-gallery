@@ -297,6 +297,27 @@
   .pr-copy { border:1px solid var(--line); background:var(--chipbg); color:var(--ink); border-radius:999px;
              padding:7px 13px; font:inherit; font-size:12.5px; cursor:pointer; white-space:nowrap; }
   .pr-copy:hover { border-color:var(--accent); }
+  /* Polish pass: colours from the hand-drawn stamps, calmer motion, press and keyboard feedback */
+  :root { --accent:#1f3fa6; --ease-out:cubic-bezier(.23,1,.32,1); }
+  html.dark { --accent:#8ea6f5; }
+  .count-badge { background:#d8402b; }
+  html.dark .count-badge { background:#c23a27; }
+  .chip, .subchip, .tbtn, .rbtn { transition:border-color .15s ease, background-color .15s ease, color .15s ease, transform .14s var(--ease-out); }
+  .tile, .card { transition:transform .18s var(--ease-out), box-shadow .18s ease; }
+  .tile.has-stamp .stamp { transition:transform .2s var(--ease-out), filter .2s ease; }
+  .chip:active, .subchip:active, .tbtn:active, .rbtn:active { transform:scale(.97); }
+  .tile.has-stamp:active .stamp { transform:scale(.97); }
+  a:focus-visible, button:focus-visible, .chip:focus-visible, .tile:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  #q:focus-visible { box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent); }
+  @media (hover:none) {
+    .chip:hover, .tile:hover, .card:hover { transform:none; }
+    .card:hover { box-shadow:var(--shadow); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    .chip:hover, .chip:active, .tile:hover, .card:hover, .tile.has-stamp:hover .stamp, .tile.has-stamp:active .stamp { transform:none; }
+    .card.flash { animation:none; outline:2px solid var(--accent); }
+  }
 </style>
 </head>
 <body>
