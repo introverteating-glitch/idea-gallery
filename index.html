@@ -4,7 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#faf9f7">
+<meta name="theme-color" content="#f3eee4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="收藏圖庫">
 <title>Threads 收藏清單 · Image Library</title>
@@ -318,9 +321,128 @@
     .chip:hover, .chip:active, .tile:hover, .card:hover, .tile.has-stamp:hover .stamp, .tile.has-stamp:active .stamp { transform:none; }
     .card.flash { animation:none; outline:2px solid var(--accent); }
   }
+  /* ===== Liquid glass theme (2026-12-31) ===== */
+  :root {
+    --bg:#f3eee4; --ink:#1f1d1a; --muted:#5f5a52; --line:rgba(31,29,26,.10);
+    --accent:#1f3fa6; --link:#1f3fa6; --red:#d8402b;
+    --glass:rgba(255,255,255,.46); --glass-strong:rgba(255,255,255,.72); --card:rgba(255,255,255,.62);
+    --chipbg:rgba(255,255,255,.42); --headbg:rgba(255,255,255,.40);
+    --rim:rgba(255,255,255,.75); --rim-soft:rgba(255,255,255,.28);
+    --glass-shadow:inset 1.5px 1.5px 0 var(--rim), inset -1px -1px 0 var(--rim-soft), 0 10px 30px rgba(40,32,20,.10);
+    --shadow:inset 1px 1px 0 var(--rim), 0 6px 22px rgba(40,32,20,.08);
+    --shadow-hover:inset 1px 1px 0 var(--rim), 0 14px 34px rgba(40,32,20,.14);
+    --blur:blur(22px) saturate(175%);
+    --hand:"LXGW WenKai TC","Noto Serif TC",serif; --type:"Special Elite","Courier New",monospace;
+  }
+  html.dark {
+    --bg:#17150f; --ink:#efe9de; --muted:#b0a796; --line:rgba(255,255,255,.10);
+    --accent:#9db2f7; --link:#9db2f7;
+    --glass:rgba(40,36,28,.48); --glass-strong:rgba(48,43,34,.80); --card:rgba(38,34,27,.66);
+    --chipbg:rgba(255,255,255,.06); --headbg:rgba(30,27,21,.50);
+    --rim:rgba(255,255,255,.16); --rim-soft:rgba(255,255,255,.05);
+    --glass-shadow:inset 1px 1px 0 var(--rim), 0 12px 32px rgba(0,0,0,.45);
+    --shadow:inset 1px 1px 0 var(--rim), 0 6px 20px rgba(0,0,0,.35);
+    --shadow-hover:inset 1px 1px 0 var(--rim), 0 14px 34px rgba(0,0,0,.5);
+  }
+  body { background:var(--bg); }
+  /* the colour that shows through the glass: soft pools in stamp inks + a few big stamps */
+  #glassBg { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+  #glassBg .pool { position:absolute; border-radius:50%; filter:blur(80px); opacity:.42; }
+  #glassBg .big { position:absolute; width:min(26vw,280px); height:auto; opacity:.6;
+                  filter:drop-shadow(0 8px 18px rgba(40,32,20,.18)); }
+  html.dark #glassBg .pool { opacity:.28; }
+  html.dark #glassBg .big { opacity:.45; }
+  .glass, header, .tiles, #recent .rlist, .menu, .statbox, #hero, #toTop {
+    background:var(--glass); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur);
+    border:1px solid var(--rim); box-shadow:var(--glass-shadow);
+  }
+  /* header: a floating glass bar */
+  header { position:sticky; top:12px; margin:12px auto 0; max-width:1240px; width:calc(100% - 24px);
+           border-radius:26px; padding:14px 20px 12px; background:var(--headbg); }
+  h1 { font-family:var(--hand); font-weight:700; font-size:21px; }
+  .count-badge { background:var(--red); color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.35); }
+  #q { background:var(--glass-strong); border:1px solid var(--rim); box-shadow:inset 0 2px 5px rgba(40,32,20,.08); }
+  #q:focus { border-color:var(--accent); }
+  .tbtn, .chip, .rbtn, .subchip, .pr-copy {
+    background:var(--chipbg); border:1px solid var(--rim);
+    box-shadow:inset 1px 1px 0 var(--rim), 0 2px 8px rgba(40,32,20,.06);
+  }
+  .tbtn:hover, .chip:hover, .rbtn:hover, .subchip:hover { border-color:var(--rim); background:var(--glass-strong); }
+  .rbtn.active, .chip.active, .subchip.active {
+    background:var(--ink); border-color:var(--ink); color:var(--bg);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 4px 12px rgba(40,32,20,.18);
+  }
+  .chip.active { background:var(--cc,var(--ink)); border-color:transparent; color:#fff; }
+  .subchip.active { background:var(--cc,var(--ink)); border-color:transparent; color:#fff; }
+  .chip.star-chip.active { background:var(--red); }
+  .card-h .star { color:var(--red); }
+  /* home: the bundle poster */
+  #hero { position:relative; max-width:1240px; width:calc(100% - 24px); margin:18px auto 0; border-radius:32px;
+          padding:52px 56px 40px; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+          gap:24px 40px; align-items:end; overflow:hidden; }
+  #hero h2 { margin:0; font-family:var(--hand); font-weight:400; font-size:clamp(30px,4.2vw,52px);
+             line-height:1.45; letter-spacing:.06em; color:var(--ink); }
+  #hero .en { margin:18px 0 0; font-family:var(--type); font-size:15px; color:var(--muted); letter-spacing:.01em; }
+  #hero .open { position:relative; display:flex; align-items:center; justify-content:flex-end; gap:0;
+                border:0; background:none; padding:0; cursor:pointer; color:var(--ink); font:inherit; text-align:left; }
+  #hero .cap { white-space:nowrap; font-family:var(--hand); font-size:20px; line-height:1.6; letter-spacing:.08em; align-self:center; }
+  #hero .dots { width:110px; height:60px; flex:none; margin:0 -6px 0 6px; color:var(--muted); }
+  #hero .bundle { width:min(300px,30vw); height:auto; display:block; flex:none;
+                  filter:drop-shadow(0 10px 18px rgba(40,32,20,.16));
+                  transition:transform .25s var(--ease-out); }
+  #hero .open:hover .bundle { transform:rotate(-3deg) translateY(-4px); }
+  #hero .open:active .bundle { transform:scale(.97); }
+  #hero .no { position:absolute; right:28px; bottom:20px; font-family:var(--type); font-size:14px; color:var(--muted); }
+  #hero .hint { margin:10px 0 0; font-size:12.5px; color:var(--muted); }
+  html.dark #hero .bundle { filter:drop-shadow(0 10px 18px rgba(0,0,0,.5)) brightness(.92); }
+  /* category stamps */
+  .tiles-h { max-width:1240px; margin:26px auto 0; padding:0 18px; }
+  .tiles-h h2, .sec-h h2 { font-family:var(--hand); font-weight:700; font-size:19px; }
+  .tiles { max-width:1240px; width:calc(100% - 24px); border-radius:32px; margin:12px auto 0; padding:30px 24px 22px; }
+  .tile.has-stamp .n, .tiles-h .cnt, .sec-h .cnt { background:var(--glass-strong); border:1px solid var(--rim); }
+  .tile:not(.has-stamp) { background:var(--glass-strong); border:1px solid var(--rim); border-top:3px solid var(--cc,var(--rim)); }
+  section { max-width:1264px; margin:0 auto; }
+  #recent .rlist { border-radius:24px; }
+  #recent .row { border-bottom-color:var(--line); }
+  /* post cards: frosted panes (no backdrop blur on hundreds of cards, to keep scrolling smooth) */
+  .card { background:var(--card); border:1px solid var(--rim); border-top:3px solid var(--cc,var(--rim));
+          border-radius:20px; box-shadow:var(--shadow); }
+  .frame { background:rgba(255,255,255,.35); }
+  html.dark .frame { background:rgba(0,0,0,.15); }
+  .meta { border-top-color:var(--line); }
+  .pr { border-top-color:var(--line); }
+  .pr pre { background:var(--glass-strong); border-color:var(--rim); }
+  .fallback { background:linear-gradient(160deg, color-mix(in srgb, var(--cc,#1f3fa6) 22%, transparent), transparent 75%); }
+  .menu { border-radius:18px; background:var(--glass-strong); }
+  .menu > button:hover { background:var(--chipbg); }
+  .statwrap { background:rgba(30,26,20,.28); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  .statbox { border-radius:26px; background:var(--glass-strong); }
+  .kpi, .toplist li, .synccode { background:var(--glass); border-color:var(--rim); }
+  #toTop { border-radius:50%; }
+  footer { max-width:1240px; margin:0 auto; }
+  @media (max-width:760px) {
+    #hero { grid-template-columns:1fr; padding:34px 24px 54px; border-radius:26px; }
+    #hero .open { justify-content:space-between; }
+    #hero .dots { width:70px; }
+    #hero .bundle { width:min(210px,52vw); }
+  }
+  @media (max-width:600px) {
+    header { top:8px; margin-top:8px; width:calc(100% - 16px); border-radius:22px; padding:12px 14px 10px; }
+    #hero, .tiles { width:calc(100% - 16px); }
+    #hero .cap { font-size:17px; }
+    .tiles { padding:20px 10px 16px; gap:18px 10px; border-radius:24px; }
+    .tiles .tile { width:calc(50% - 5px); }
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+    header, .tiles, #recent .rlist, .menu, .statbox, #hero { background:var(--glass-strong); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    #hero .open:hover .bundle, #hero .open:active .bundle { transform:none; }
+  }
 </style>
 </head>
 <body>
+<div id="glassBg" aria-hidden="true"></div>
 <header>
   <div class="head-row">
     <h1>💡 Threads 收藏清單</h1>
@@ -371,6 +493,18 @@
   </div>
   <div class="subnav" id="subnav"></div>
 </header>
+<div id="hero">
+  <div>
+    <h2>收藏了一千多個靈感，<br>先做一個。</h2>
+    <p class="en">saved for later, tied up with a bow</p>
+  </div>
+  <button class="open" id="unwrapBtn" title="隨機拆開一個靈感">
+    <span class="cap">今天<br>拆這一包</span>
+    <svg class="dots" viewBox="0 0 110 60" aria-hidden="true"><path d="M4 8 C 18 40, 50 58, 106 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.1 7"/></svg>
+    <img class="bundle" src="bundle.webp" alt="一疊用紅色蝴蝶結綁住的紙">
+  </button>
+  <span class="no" id="heroNo"></span>
+</div>
 <div class="tiles-h hidden" id="tilesH"><h2>🗂️ 分類</h2><span class="cnt" id="tilesCnt"></span></div>
 <div class="tiles hidden" id="tiles"></div>
 <div id="sections"></div>
@@ -722,6 +856,7 @@ function applyFilter(){
   const homeMode = !timeline && !searching && !cutoff && activeCat === 'all' && activeStatus === 'all';
   document.getElementById('tiles').classList.toggle('hidden', !homeMode);
   document.getElementById('tilesH').classList.toggle('hidden', !homeMode);
+  document.getElementById('hero').classList.toggle('hidden', !homeMode);
   document.getElementById('backBtn').classList.toggle('hidden', timeline || activeCat === 'all');
   document.querySelectorAll('#sections > section').forEach(s => {
     const cat = s.dataset.cat;
@@ -856,9 +991,38 @@ document.querySelectorAll('.rbtn[data-range]').forEach(b =>
 document.getElementById('backBtn').addEventListener('click', () => setCat('all'));
 
 // 🎲 隨機靈感 — jump to a random currently-visible card
+
+// Liquid glass: the stamps and colour pools behind the glass
+(function(){
+  const bg = document.getElementById('glassBg');
+  const pools = [['#7c95ff','-8vw','-10vh','52vw'],['#ff9a7a','58vw','8vh','46vw'],['#b5e0a0','-6vw','52vh','44vw'],['#f2c75c','60vw','62vh','44vw']];
+  bg.innerHTML = pools.map(p => `<div class="pool" style="background:${p[0]};left:${p[1]};top:${p[2]};width:${p[3]};height:${p[3]}"></div>`).join('')
+    + [['Design Ideas','68vw','14vh',-9],['AI','-4vw','46vh',8],['Food','74vw','62vh',6],['Travel','30vw','80vh',-6]]
+      .filter(b => STAMPS[b[0]])
+      .map(b => `<img class="big" src="${STAMPS[b[0]]}" alt="" style="left:${b[1]};top:${b[2]};transform:rotate(${b[3]}deg)">`).join('');
+})();
+document.getElementById('heroNo').textContent = 'no. ' + DATA.length;
+// 今天拆這一包: open one random idea
+function unwrapOne(){
+  const e = DATA[Math.floor(Math.random() * DATA.length)];
+  if (viewMode === 'time') { viewMode = 'cat'; localStorage.setItem('galView', 'cat'); render(); }
+  if (qInput.value) { qInput.value = ''; }
+  if (activeRange !== 'all') setRange('all');
+  setCat(e.c);
+  requestAnimationFrame(() => {
+    const card = [...document.querySelectorAll('.card')].find(c => c.dataset.u === e.u);
+    if (!card) return;
+    const y = card.getBoundingClientRect().top + scrollY - 150;
+    scrollTo({ top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.querySelectorAll('.card.flash').forEach(c => c.classList.remove('flash'));
+    card.classList.add('flash');
+    setTimeout(() => card.classList.remove('flash'), 3200);
+  });
+}
+document.getElementById('unwrapBtn').addEventListener('click', unwrapOne);
 document.getElementById('randBtn').addEventListener('click', () => {
   const cards = [...document.querySelectorAll('#sections > section:not(.hidden) .card:not(.hidden)')];
-  if (!cards.length) return;
+  if (!cards.length) { unwrapOne(); return; }
   const card = cards[Math.floor(Math.random() * cards.length)];
   const y = card.getBoundingClientRect().top + scrollY - 150;
   scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
