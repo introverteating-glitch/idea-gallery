@@ -793,6 +793,12 @@ function render(){
   attachObserver();
 }
 
+// Counts come from DATA, so they stay right when ideas are added or removed
+document.querySelector('.count-badge').textContent = DATA.length + ' 個靈感';
+document.querySelectorAll('.chip[data-cat] .n').forEach(n => {
+  const c = n.closest('.chip').dataset.cat;
+  n.textContent = DATA.filter(d => c === '__starred__' ? d.star : d.c === c).length;
+});
 document.querySelectorAll('.chip[data-cat]').forEach(ch => {
   ch.addEventListener('click', () => setCat(ch.dataset.cat));
   ch.classList.toggle('active', ch.dataset.cat === activeCat);
