@@ -451,15 +451,16 @@
     #q, #q:focus { padding:9px 30px 9px 32px; }
     .tbtn { padding:9px 12px; }
     #randBtn { display:none; }            /* lives in the tab bar now */
-    .rangenav { margin:0 0 8px; }
     .rbtn { padding:8px 13px; font-size:12.5px; }
-    .chip { padding:9px 14px; font-size:14px; }
+    /* categories + sub-categories live in the 分類 sheet on phones, so the header stays short */
+    .nav, .subnav, .subnav.show { display:none; }
+    .rangenav { margin:0 0 2px; }
     #toTop, #toTop.show { display:none; }
     /* home poster: shorter, so the categories are in reach */
-    #hero { padding:26px 22px 44px; margin-top:12px; }
-    #hero h2 { font-size:26px; line-height:1.5; }
+    #hero { padding:22px 20px 36px; margin-top:12px; gap:10px; }
+    #hero h2 { font-size:23px; line-height:1.5; }
     #hero .en { margin-top:10px; font-size:13px; }
-    #hero .bundle { width:min(170px,44vw); }
+    #hero .bundle { width:min(130px,36vw); }
     #hero .no { right:20px; bottom:14px; font-size:12px; }
     /* stamps get their name, so nobody has to read the artwork */
     .tile .tn { display:block; font-size:13.5px; font-weight:700; color:var(--ink); margin-top:-1px; }
@@ -494,6 +495,7 @@
                        border:1px solid var(--rim); box-shadow:0 -12px 40px rgba(40,32,20,.2);
                        transform:translateY(102%); transition:transform .3s var(--ease-out); overscroll-behavior:contain; }
     #catSheet.open { pointer-events:auto; }
+    #catSheet .panel:focus { outline:none; }
     #catSheet.open .scrim { opacity:1; }
     #catSheet.open .panel { transform:none; }
     #catSheet .grab { width:40px; height:5px; border-radius:99px; background:var(--line); margin:0 auto 10px; }
@@ -612,7 +614,7 @@
 </nav>
 <div id="catSheet" role="dialog" aria-modal="true" aria-label="選擇分類" aria-hidden="true">
   <div class="scrim"></div>
-  <div class="panel"><div class="grab"></div><div id="catSheetBody"></div></div>
+  <div class="panel" tabindex="-1"><div class="grab"></div><div id="catSheetBody"></div></div>
 </div>
 <button id="toTop" title="回到頂端">↑</button>
 <footer>資料來自 Notion「Threads 收藏清單 - Real」。卡片為 Threads / Instagram / YouTube 官方嵌入，捲動到時即時載入原帖圖片；若某帖顯示不出來，點「開啟 ↗」看原文。</footer>
@@ -1331,6 +1333,7 @@ setTidy((function(){ try { return localStorage.getItem('galTidy') === '1'; } cat
   let lastY = scrollY;
   addEventListener('scroll', () => {
     const y = scrollY, dy = y - lastY;
+    if (sheet.classList.contains('open')) { lastY = y; return; }
     if (!phone.matches || document.activeElement === qInput || document.getElementById('moreMenu').classList.contains('open')) {
       header.classList.remove('tuck'); lastY = y; return;
     }
@@ -1374,7 +1377,7 @@ setTidy((function(){ try { return localStorage.getItem('galTidy') === '1'; } cat
     buildSheet(); lastFocus = document.activeElement;
     sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    (body.querySelector('.row.on') || body.querySelector('.row'))?.focus({ preventScroll:true });
+    sheet.querySelector('.panel').focus({ preventScroll:true });
   }
   function closeSheet(){
     if (!sheet.classList.contains('open')) return;
