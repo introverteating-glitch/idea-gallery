@@ -439,6 +439,84 @@
   @media (prefers-reduced-motion:reduce) {
     #hero .open:hover .bundle, #hero .open:active .bundle { transform:none; }
   }
+
+  /* ===== Phone-friendly pass (2027-01-03): bottom tab bar, category sheet, header that tucks away ===== */
+  #tabbar, #catSheet { display:none; }
+  .tile .tn { display:none; }
+  @media (max-width:600px) {
+    body { padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+    header { transition:transform .28s var(--ease-out), opacity .2s ease; will-change:transform; }
+    header.tuck { transform:translateY(calc(-100% - 16px)); opacity:0; pointer-events:none; }
+    .head-row { margin-bottom:10px; }
+    #q, #q:focus { padding:9px 30px 9px 32px; }
+    .tbtn { padding:9px 12px; }
+    #randBtn { display:none; }            /* lives in the tab bar now */
+    .rangenav { margin:0 0 8px; }
+    .rbtn { padding:8px 13px; font-size:12.5px; }
+    .chip { padding:9px 14px; font-size:14px; }
+    #toTop, #toTop.show { display:none; }
+    /* home poster: shorter, so the categories are in reach */
+    #hero { padding:26px 22px 44px; margin-top:12px; }
+    #hero h2 { font-size:26px; line-height:1.5; }
+    #hero .en { margin-top:10px; font-size:13px; }
+    #hero .bundle { width:min(170px,44vw); }
+    #hero .no { right:20px; bottom:14px; font-size:12px; }
+    /* stamps get their name, so nobody has to read the artwork */
+    .tile .tn { display:block; font-size:13.5px; font-weight:700; color:var(--ink); margin-top:-1px; }
+    .tile.has-stamp .n { font-weight:500; }
+    .tile.has-stamp { gap:5px; }
+    /* bigger tap targets on cards */
+    .card-h { align-items:flex-start; padding:12px 14px 10px; }
+    .card-h a { padding:6px 10px; margin:-4px -6px -4px 0; border-radius:999px; font-size:13px;
+                background:var(--chipbg); border:1px solid var(--rim); }
+    .meta { padding:9px 14px 11px; font-size:12px; }
+    .pr summary { padding:13px 14px; }
+    /* bottom tab bar */
+    #tabbar { display:flex; position:fixed; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom));
+              z-index:30; border-radius:24px; padding:6px;
+              background:var(--glass-strong); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur);
+              border:1px solid var(--rim); box-shadow:var(--glass-shadow), 0 10px 30px rgba(40,32,20,.16); }
+    #tabbar button { flex:1 1 0; min-width:0; min-height:52px; border:0; background:none; color:var(--muted);
+                     font:inherit; font-size:11px; display:flex; flex-direction:column; align-items:center;
+                     justify-content:center; gap:3px; border-radius:18px; cursor:pointer;
+                     -webkit-tap-highlight-color:transparent; transition:background-color .15s, color .15s, transform .14s var(--ease-out); }
+    #tabbar button .i { font-size:20px; line-height:1; }
+    #tabbar button .l { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 2px; }
+    #tabbar button.on { color:var(--ink); background:color-mix(in srgb, var(--cc,var(--ink)) 14%, transparent); font-weight:700; }
+    #tabbar button:active { transform:scale(.95); }
+    /* category sheet */
+    #catSheet { display:block; position:fixed; inset:0; z-index:70; pointer-events:none; }
+    #catSheet .scrim { position:absolute; inset:0; background:rgba(30,26,20,.32); opacity:0; transition:opacity .22s ease; }
+    #catSheet .panel { position:absolute; left:0; right:0; bottom:0; max-height:82vh; overflow:auto;
+                       padding:10px 14px calc(18px + env(safe-area-inset-bottom));
+                       border-radius:26px 26px 0 0; background:var(--glass-strong);
+                       -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur);
+                       border:1px solid var(--rim); box-shadow:0 -12px 40px rgba(40,32,20,.2);
+                       transform:translateY(102%); transition:transform .3s var(--ease-out); overscroll-behavior:contain; }
+    #catSheet.open { pointer-events:auto; }
+    #catSheet.open .scrim { opacity:1; }
+    #catSheet.open .panel { transform:none; }
+    #catSheet .grab { width:40px; height:5px; border-radius:99px; background:var(--line); margin:0 auto 10px; }
+    #catSheet h2 { font-family:var(--hand); font-size:19px; margin:2px 4px 10px; display:flex; align-items:baseline; gap:8px; }
+    #catSheet h2 small { font-family:inherit; font-size:12px; color:var(--muted); font-weight:400; }
+    #catSheet .rows { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    #catSheet .row { display:flex; align-items:center; gap:10px; min-height:56px; padding:8px 12px; border-radius:16px;
+                     border:1px solid var(--rim); background:var(--chipbg); color:var(--ink); font:inherit; text-align:left;
+                     cursor:pointer; box-shadow:inset 1px 1px 0 var(--rim); border-left:4px solid var(--cc,var(--rim)); }
+    #catSheet .row .e { font-size:20px; flex:none; }
+    #catSheet .row .nm { font-size:14px; font-weight:700; line-height:1.25; display:block; }
+    #catSheet .row .c { font-size:11.5px; color:var(--muted); display:block; }
+    #catSheet .row.on { background:var(--cc,var(--ink)); color:#fff; border-color:transparent; }
+    #catSheet .row.on .c { color:rgba(255,255,255,.85); }
+    #catSheet .row.wide { grid-column:1 / -1; }
+    #catSheet .subs { margin:14px 2px 4px; }
+    #catSheet .subs h3 { font-size:13px; color:var(--muted); margin:0 2px 8px; font-weight:600; }
+    #catSheet .subs .wrap { display:flex; flex-wrap:wrap; gap:8px; }
+    #catSheet .subs .subchip { padding:9px 13px; font-size:13.5px; }
+  }
+  @media (max-width:600px) and (prefers-reduced-motion:reduce) {
+    header, #catSheet .panel, #catSheet .scrim { transition:none; }
+  }
 </style>
 </head>
 <body>
@@ -525,6 +603,17 @@
     <button class="tbtn" id="statClose" style="margin-left:auto">關閉</button>
   </div>
 </div></div>
+<nav id="tabbar" aria-label="主要操作">
+  <button id="tbHome" class="on"><span class="i">🏠</span><span class="l">首頁</span></button>
+  <button id="tbCats" aria-haspopup="dialog"><span class="i">🗂️</span><span class="l">分類</span></button>
+  <button id="tbRand"><span class="i">🎲</span><span class="l">隨機</span></button>
+  <button id="tbSearch"><span class="i">🔍</span><span class="l">搜尋</span></button>
+  <button id="tbTop"><span class="i">⬆️</span><span class="l">頂部</span></button>
+</nav>
+<div id="catSheet" role="dialog" aria-modal="true" aria-label="選擇分類" aria-hidden="true">
+  <div class="scrim"></div>
+  <div class="panel"><div class="grab"></div><div id="catSheetBody"></div></div>
+</div>
 <button id="toTop" title="回到頂端">↑</button>
 <footer>資料來自 Notion「Threads 收藏清單 - Real」。卡片為 Threads / Instagram / YouTube 官方嵌入，捲動到時即時載入原帖圖片；若某帖顯示不出來，點「開啟 ↗」看原文。</footer>
 <script>
@@ -1219,6 +1308,126 @@ toTop.addEventListener('click', () => scrollTo({ top:0, behavior:'smooth' }));
 render();
 refreshStatusCounts();
 setTidy((function(){ try { return localStorage.getItem('galTidy') === '1'; } catch(e){ return false; } })());
+
+// ===== Phone-friendly pass (2027-01-03) =====
+(function(){
+  const phone = matchMedia('(max-width:600px)');
+  const header = document.querySelector('header');
+  const sheet = document.getElementById('catSheet');
+  const body = document.getElementById('catSheetBody');
+  const tbHome = document.getElementById('tbHome'), tbCats = document.getElementById('tbCats');
+  const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+  // stamp tiles get a visible name (shown on phones only, via CSS)
+  function nameTiles(){
+    document.querySelectorAll('#tiles .tile.has-stamp').forEach(t => {
+      if (t.querySelector('.tn')) return;
+      const n = document.createElement('span'); n.className = 'tn'; n.textContent = t.dataset.cat;
+      t.insertBefore(n, t.querySelector('.n'));
+    });
+  }
+
+  // header tucks away while scrolling down, comes back on any scroll up
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY, dy = y - lastY;
+    if (!phone.matches || document.activeElement === qInput || document.getElementById('moreMenu').classList.contains('open')) {
+      header.classList.remove('tuck'); lastY = y; return;
+    }
+    if (y < 140 || dy < -8) header.classList.remove('tuck');
+    else if (dy > 8) header.classList.add('tuck');
+    if (Math.abs(dy) > 8) lastY = y;
+  }, { passive:true });
+
+  // keep the active category chip in view in the sideways-scrolling row
+  function revealChip(){
+    const ch = document.querySelector('.nav .chip.active');
+    if (ch && phone.matches) ch.scrollIntoView({ block:'nearest', inline:'center', behavior:smooth() });
+  }
+
+  function countOf(cat){ return DATA.filter(d => cat === '__starred__' ? d.star : d.c === cat).length; }
+  function rowHtml(cat, emoji, color, label, wide){
+    return `<button class="row${activeCat === cat ? ' on' : ''}${wide ? ' wide' : ''}" data-cat="${escapeHtml(cat)}" style="--cc:${color}">
+      <span class="e">${emoji}</span><span><span class="nm">${escapeHtml(label)}</span><span class="c">${cat === 'all' ? DATA.length : countOf(cat)} 個</span></span></button>`;
+  }
+  function buildSheet(){
+    let h = `<h2>分類 <small>${CATS.length} 個分類 · ${DATA.length} 個靈感</small></h2><div class="rows">`;
+    h += rowHtml('all', '📚', '#1f1d1a', '全部', false);
+    h += rowHtml('__starred__', '⭐', '#d8402b', '精選', false);
+    for (const cat of CATS) {
+      const m = CAT_META[cat] || ['📌', '#78716c'];
+      if (countOf(cat)) h += rowHtml(cat, m[0], m[1], cat, false);
+    }
+    h += '</div>';
+    const subs = (viewMode !== 'time' && activeCat !== 'all' && SUBCATS[activeCat]) ? SUBCATS[activeCat] : null;
+    if (subs) {
+      const m = CAT_META[activeCat] || ['📌', '#78716c'];
+      h += `<div class="subs" style="--cc:${m[1]}"><h3>${escapeHtml(activeCat)} 的小分類</h3><div class="wrap">` +
+        `<span class="subchip${activeSub === 'all' ? ' active' : ''}" data-sub="all">全部</span>` +
+        Object.keys(subs).map(k => `<span class="subchip${activeSub === k ? ' active' : ''}" data-sub="${escapeHtml(k)}">${escapeHtml(k)}<span class="n">${subs[k]}</span></span>`).join('') +
+        '</div></div>';
+    }
+    body.innerHTML = h;
+  }
+  let lastFocus = null;
+  function openSheet(){
+    buildSheet(); lastFocus = document.activeElement;
+    sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    (body.querySelector('.row.on') || body.querySelector('.row'))?.focus({ preventScroll:true });
+  }
+  function closeSheet(){
+    if (!sheet.classList.contains('open')) return;
+    sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    lastFocus?.focus?.({ preventScroll:true });
+  }
+  sheet.querySelector('.scrim').addEventListener('click', closeSheet);
+  addEventListener('keydown', ev => { if (ev.key === 'Escape') closeSheet(); });
+  body.addEventListener('click', ev => {
+    const r = ev.target.closest('.row');
+    if (r) {
+      if (qInput.value) { qInput.value = ''; document.getElementById('qClear').style.display = 'none'; }
+      closeSheet(); setCat(r.dataset.cat); return;
+    }
+    const s = ev.target.closest('.subchip');
+    if (s) { closeSheet(); setSub(s.dataset.sub); }
+  });
+  // swipe the sheet down to close
+  let sy = null;
+  sheet.querySelector('.panel').addEventListener('touchstart', e => { sy = sheet.querySelector('.panel').scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive:true });
+  sheet.querySelector('.panel').addEventListener('touchend', e => { if (sy !== null && e.changedTouches[0].clientY - sy > 70) closeSheet(); sy = null; }, { passive:true });
+
+  function syncTabs(){
+    const home = activeCat === 'all' && !qInput.value && viewMode !== 'time';
+    tbHome.classList.toggle('on', home);
+    const named = activeCat !== 'all';
+    const m = activeCat === '__starred__' ? ['⭐', '#d8402b'] : (CAT_META[activeCat] || ['🗂️', '#1f1d1a']);
+    tbCats.classList.toggle('on', named);
+    tbCats.style.setProperty('--cc', m[1]);
+    tbCats.querySelector('.i').textContent = named ? m[0] : '🗂️';
+    tbCats.querySelector('.l').textContent = named ? (activeCat === '__starred__' ? '精選' : activeCat) : '分類';
+  }
+
+  tbHome.addEventListener('click', () => {
+    if (qInput.value) { qInput.value = ''; document.getElementById('qClear').style.display = 'none'; }
+    if (viewMode === 'time') { viewMode = 'cat'; localStorage.setItem('galView', 'cat'); render(); }
+    setCat('all'); header.classList.remove('tuck');
+  });
+  tbCats.addEventListener('click', openSheet);
+  document.getElementById('tbRand').addEventListener('click', () => document.getElementById('randBtn').click());
+  document.getElementById('tbSearch').addEventListener('click', () => {
+    header.classList.remove('tuck'); qInput.focus(); qInput.select();
+  });
+  document.getElementById('tbTop').addEventListener('click', () => { header.classList.remove('tuck'); scrollTo({ top:0, behavior:smooth() }); });
+
+  // follow every change of category / view / search
+  const _setCat = setCat, _render = render;
+  setCat = function(cat){ _setCat(cat); syncTabs(); revealChip(); nameTiles(); };
+  render = function(){ _render(); nameTiles(); syncTabs(); };
+  qInput.addEventListener('input', syncTabs);
+  nameTiles(); syncTabs(); setTimeout(revealChip, 300);
+})();
 </script>
 </body>
 </html>
